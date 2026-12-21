@@ -36,7 +36,7 @@ s = re.sub(r'<div class="duas">(.*?)\n</div>', duas, s, flags=re.S)
 s = s.replace('<div class="tabw">', '').replace('</table>\n</div>', '</table>')
 TAB = ('<table cellspacing="0" cellpadding="5" style="border-collapse:collapse;width:100%;'
        'font-size:8.5pt;border:1px solid ' + BORDA + '">')
-s = re.sub(r'<table class="(exec|ind|etapas)">', lambda m: TAB + '<!--%s-->' % m.group(1), s)
+s = re.sub(r'<table class="(exec|ind|etapas|placar)">', lambda m: TAB + '<!--%s-->' % m.group(1), s)
 blocos = s.split("<table")
 saida = [blocos[0]]
 for b in blocos[1:]:

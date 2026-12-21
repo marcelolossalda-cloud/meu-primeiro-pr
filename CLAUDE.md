@@ -18,8 +18,8 @@ Plano de Ação no modelo padronizado em `mentoria/`. Não inventar outro layout
    dentro de cada fase ordenado por prioridade — é o que torna o documento
    simples de ler e de executar.
 3. **Entregar o PDF no chat** e **subir o documento na mesma pasta do Drive**
-   da reunião (como Google Doc, gerado por `mentoria/doc_html.py` — o conector
-   do Drive não aceita PDF binário). Ao atualizar um plano, mandar a versão
+   da reunião: o próprio PDF e a versão editável em Google Doc (gerada por
+   `mentoria/doc_html.py`). Ao atualizar um plano, mandar a versão
    anterior para a lixeira: a pasta fica só com o plano vigente.
 4. **Sempre informar quanto tempo levou** a execução.
 5. Responder em PT-BR.

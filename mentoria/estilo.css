@@ -75,3 +75,15 @@ td.pr-m{color:#B58A2A;font-weight:700;font-size:7.6pt;text-align:center}
 /* --- listas curtas em duas colunas, para nao sobrar folha em branco --- */
 ul.col2{columns:2;column-gap:8mm}
 ul.col2 li{break-inside:avoid}
+
+/* --- placar semanal para preencher a mao --- */
+table.placar th{padding:1.7mm .5mm;text-align:center;font-size:6.3pt;letter-spacing:0}
+table.placar th:first-child{text-align:left;padding-left:2.5mm}
+table.placar td{height:7.8mm;padding:1mm .5mm;border-right:.5pt solid #D8DEDB}
+table.placar td:last-child{border-right:0}
+table.placar td.lbl{font-weight:700;color:#1F5A45;width:45mm;font-size:7.5pt;padding-left:2.5mm;line-height:1.2}
+table.placar{break-inside:avoid}
+.tabw:has(table.placar){break-inside:avoid}
+
+/* --- a faixa da fase nunca fica sozinha no pe da pagina --- */
+tr.fase{break-after:avoid}

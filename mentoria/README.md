@@ -53,16 +53,20 @@ O `gerar_plano.py` imprime a escala usada, o número de páginas e quanto da
 a coluna dourada) · `table.exec` plano de execução · `table.ind` indicadores
 (cabeçalho dourado) · `table.etapas` processo de venda · `ol.rot-lista` roteiro ·
 `ul.caixa` checklist · `ul.check` diretrizes · `.col2` lista curta em duas colunas ·
-`.nota` observação · `.rodape-doc`
+`table.placar` grade semanal para preencher à mão · `.nota` observação · `.rodape-doc`
 
 ## Subir o documento no Drive
 
-O conector do Drive só aceita conteúdo inline, então o PDF binário não sobe.
-Gere a versão em HTML com estilos inline e crie o Google Doc com ela:
+O PDF sobe direto pelo `create_file`, passando em `base64Content` a referência
+ao arquivo no formato `sha256:<hash do arquivo>:<caminho absoluto>`, com
+`contentMimeType: application/pdf` e `disableConversionToGoogleType: true`.
+
+Para a versão editável, gere o HTML com estilos inline e crie o Google Doc:
 
 ```bash
 python3 doc_html.py corpo.html doc.html "Plano de Ação - Fulano"
 ```
 
-Depois use `create_file` com `contentMimeType: text/html` na pasta da reunião e
+Depois use `create_file` com `contentMimeType: text/html` (o HTML também pode ir
+por referência de arquivo, sem colar o conteúdo) na pasta da reunião e
 mande para a lixeira a versão anterior do plano, para a pasta ficar só com a atual.
