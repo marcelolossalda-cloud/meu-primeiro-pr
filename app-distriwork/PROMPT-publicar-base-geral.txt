@@ -1,0 +1,37 @@
+Missão: trazer para esta pasta (crm-app) a atualização "base geral do assistente" que o
+Claude da nuvem fez no GitHub, testar, e publicar no Railway SÓ depois que eu autorizar.
+Fale comigo em português do Brasil, com palavras simples.
+
+O QUE A ATUALIZAÇÃO FAZ
+O assistente passa a ter uma base geral DENTRO do código, igual para todas as empresas
+(sem nenhum dado da World Cosméticos). Empresa nova já tem o assistente pronto. A base que
+cada empresa envia em Configurações continua valendo antes da geral. Para a World, nada muda.
+Commit: a397f73 ("Assistente: base geral no código, para todas as empresas"),
+no remoto "github", branch main (https://github.com/marcelolossalda-cloud/distri-work).
+
+REGRAS (inegociáveis)
+1. Não publique nada no Railway sem eu escrever "pode publicar".
+2. Não apague nem sobrescreva nada meu. Não mexa em C:\Users\lossa\WorkDistri.
+3. Nunca mostre segredos (.env, chaves) no chat.
+4. Se der conflito no código, pare e me mostre em palavras simples antes de resolver.
+5. Testes só com empresa de teste (o próprio teste cria e apaga a dele).
+
+PASSOS
+1. Mostre em qual branch esta pasta está e se tem mudança não salva (git status).
+   Se tiver mudança não salva, pare e me pergunte o que fazer.
+2. git fetch github main
+3. Traga só a atualização: git cherry-pick a397f73
+   (se o commit já estiver aqui, diga e pule este passo).
+4. Confira: npx tsc --noEmit (antes, se precisar: npx next typegen) e npm run build.
+5. Ligue o app (npm run dev) e rode: npm run testar-base-geral
+   Rode também: node testes/seguranca-assistente.mjs
+   Tem que dar "0 FALHAS" nos dois. Depois desligue o app.
+6. Me mostre o resultado em 5 linhas e pergunte: "Posso publicar?"
+7. Só com o meu "pode publicar": publique do mesmo jeito que você sempre publica este app
+   no Railway. Depois confira se https://loja.marceloemilene.com/api/health responde "ok"
+   e me avise.
+
+DEPOIS DE PUBLICAR, EU VOU TESTAR
+- Na minha empresa: "o que tem na minha base?" (tem que continuar mostrando os meus
+  arquivos) e "posso dar desconto no pix?" (tem que vir a minha regra).
+- Numa empresa nova: "/objecao tá caro" (tem que responder "Pela base geral").

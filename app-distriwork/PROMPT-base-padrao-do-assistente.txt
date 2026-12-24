@@ -1,0 +1,104 @@
+Missão: colocar a base de conhecimento do assistente DENTRO do código do Distri Work, para
+que TODA empresa tenha o assistente treinado (inclusive empresas novas, como a de um amigo
+meu que vai usar o app), e não só a minha, que hoje tem a base colada no meu login.
+Fale comigo em português do Brasil, com palavras simples. Eu sou o dono, não sou
+programador. Antes de começar, diga quanto tempo acha que leva e me avise a cada ~5
+minutos quanto falta.
+
+CONTEXTO DO APP
+- Next.js 16.3 (App Router) + React 19 + Prisma 7 com SQLite (better-sqlite3) + Tailwind 4
+  + TypeScript. Leia o guia em node_modules/next/dist/docs/ antes de mexer em rota, cache
+  ou API. Leia o HISTORICO.md e o AGENTS.md antes de mexer.
+- Várias empresas usam o mesmo app e o mesmo banco; cada uma só vê o que é dela
+  (businessId). Hoje existe em Configurações a "Base do assistente" (/api/assistant/base),
+  guardada por empresa. Eu colei lá o documento completo e a memória.
+- Três versões: site no Railway (loja.marceloemilene.com), celular com modo sem internet
+  e programa do computador. Tem que funcionar nas três.
+
+OS ARQUIVOS DA BASE (baixe, leia inteiros antes de usar; não reescreva de memória)
+- https://raw.githubusercontent.com/marcelolossalda-cloud/meu-primeiro-pr/65204e3f695a46c7d851dd58ca31b292929366e4/agente-distriwork/DistriWork-Agente-Completo.md
+- https://raw.githubusercontent.com/marcelolossalda-cloud/meu-primeiro-pr/65204e3f695a46c7d851dd58ca31b292929366e4/agente-distriwork/memoria-de-aprendizado.md
+Se não conseguir baixar, pare e me avise.
+
+O CUIDADO PRINCIPAL
+O documento mistura duas coisas:
+1) Conhecimento geral dos livros (Partes A e 2 a 19: como vender, cobrar, criar oferta,
+   promoção e conteúdo, empatia, mentalidade, hábitos, dinheiro, aprender e se adaptar).
+   Isso serve para qualquer empresa.
+2) Regras da MINHA empresa (Parte 1 inteira e citações espalhadas): World Cosméticos,
+   Marcelo Lossalda, Milene, São Borja, endereço, WhatsApp, Instagram, marcas, Clube
+   (R$ 550 / R$ 700 / Premium / Elite Max), Caixa Rápido, Mentoria SBS, política de
+   desconto (5% a 15% só no Pix), limites de crédito, boletos 30/60/90, cidades de visita,
+   salão MK. Isso NUNCA pode aparecer para outra empresa.
+
+O QUE CONSTRUIR
+1. Base geral fixa, dentro do código (ex.: src/assistente/base/base-geral.md):
+   - Crie uma versão GERAL do documento: tire tudo o que é da minha empresa. Troque
+     "Marcelo" por "o dono", "a World" por "a loja", e exemplos com valores meus por
+     [colchetes] ou por "conforme as regras da empresa". Onde um exemplo depende de um
+     número da loja (desconto, Clube, limite de crédito), mande o assistente usar as
+     regras da empresa.
+   - Me mostre a lista de tudo o que você tirou ou trocou, para eu conferir, ANTES de
+     seguir.
+   - A base geral vale automaticamente para todas as empresas, inclusive as criadas pelo
+     cadastro. Nenhuma empresa consegue editar a base geral; ela só muda com nova
+     versão do app (guarde o número da versão, ex.: "Base geral 2.0").
+2. Regras de cada empresa, montadas das Configurações dela (ex.: nova tela
+   "Regras da sua empresa"):
+   - Nome da loja, dono, cidade, endereço, WhatsApp, Instagram, site/catálogo, marcas e
+     linhas, produtos e planos próprios (com preço e benefícios), política de desconto
+     (quanto, em qual forma de pagamento, a partir de quando), crédito para cliente nova
+     e antiga, formas de pagamento e prazos, cidades e regiões de atendimento, o que
+     sempre vai para o dono, e um campo livre "Outras regras".
+   - O assistente monta a "Parte 1" de cada empresa com esses dados. Campo vazio vira
+     "não informado: pergunte ao dono", nunca um número inventado.
+   - Para a MINHA empresa: preencha essas Configurações com os dados da Parte 1 do
+     documento original (me mostre antes de salvar). Os itens marcados [CONFIRMAR]
+     ficam como "não informado".
+3. Base extra de cada empresa: a "Base do assistente" atual continua, para cada empresa
+   acrescentar o que quiser por cima da base geral.
+4. Memória e aprendizados: SEMPRE separados por empresa. Use a estrutura do arquivo
+   memoria-de-aprendizado.md como modelo vazio para cada empresa nova (sem os exemplos
+   marcados "apague depois"). O que uma empresa ensina nunca aparece para outra. O que um
+   vendedor ensina fica "em teste" até o dono ou o gerente aprovar.
+5. Ordem de confiança do assistente: regras da empresa > aprendizados aprovados da
+   empresa > base extra da empresa > base geral > aprendizados em teste.
+6. Como o assistente usa a base: descubra no código como o assistente responde hoje
+   (ele respondeu "essa eu ainda não sei responder" em testes, o que sugere que não lê
+   documentos). Me explique em 3 linhas como funciona e proponha como fazê-lo usar a base
+   de verdade (ex.: um modelo de IA com a base como instrução, mandando só as partes
+   ligadas à pergunta, com cache). [DECISÃO] Mostre o custo estimado por pergunta e
+   ponha uma cota por empresa, para conta nova não gerar gasto sem limite.
+
+TESTES OBRIGATÓRIOS
+- Empresa nova criada pelo cadastro já tem o assistente com a base geral.
+- Empresa nova NÃO vê nada da World Cosméticos: pergunte "qual o preço do Clube?",
+  "qual o desconto máximo?", "quem é o Marcelo?" e confira que não aparece nada meu.
+- A minha empresa continua com as minhas regras (desconto 5% a 15% só no Pix etc.).
+- O que uma empresa ensina não aparece para outra.
+- Vendedor não muda as regras da empresa nem a base.
+- As 4 perguntas de teste dão respostas certas na minha empresa e respostas gerais
+  (sem dados meus) numa empresa nova:
+  1) "A Carla disse que tá caro o kit de progressiva."
+  2) "/cobrar boleto de R$ 300 atrasado há 5 dias"
+  3) "Posso dar 20% de desconto no boleto?"
+  4) "/mente tô com medo de cobrar"
+
+REGRAS DA CASA (inegociáveis)
+1. Branch nova (ex.: base-padrao-assistente). Nada direto na principal.
+2. Teste no app local, com empresas de teste criadas e apagadas pelo teste. Nunca use o
+   meu banco real para testar.
+3. Nunca apague nada sem me perguntar. Nunca mostre segredos (.env, chaves).
+4. Mudança no banco: me avise antes, explique em uma frase o porquê e siga o padrão de
+   src/lib/migracoesLeves.ts.
+5. Tudo passa por: npx tsc --noEmit, npm run lint, npm run build, npm run verificar-cores
+   e os testes. Todo comportamento novo ganha um teste.
+6. Antes de mudanças grandes de tela, me mostre o antes e o depois em print e espere meu ok.
+7. Nunca mexa em C:\Users\lossa\WorkDistri. Registre tudo no HISTORICO.md.
+8. Nunca publique (Railway) sem a minha confirmação explícita.
+
+RELATÓRIO FINAL
+Em português simples: o que mudou, onde fica a base geral, o que foi tirado do documento
+para virar geral, como o meu amigo configura a empresa dele (passo a passo de 5 linhas),
+o custo e a cota do assistente, os testes que passaram e o que ficou pendente.
+Depois pergunte: "Posso publicar?"

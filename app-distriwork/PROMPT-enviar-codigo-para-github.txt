@@ -1,0 +1,35 @@
+Missão: enviar o código do Distri Work (esta pasta, crm-app) para o meu repositório
+PRIVADO no GitHub https://github.com/marcelolossalda-cloud/distri-work.git, na branch main,
+para o Claude da nuvem conseguir trabalhar no código. Só isso: não mude nenhum código e
+não publique nada no Railway.
+Fale comigo em português do Brasil, com palavras simples.
+
+REGRAS (inegociáveis)
+1. NADA de segredo ou dado real pode ir para o GitHub: arquivos .env (todos), chaves,
+   senhas, tokens, o banco (dev.db, *.db, *.db-journal, *.sqlite), as pastas de dados e
+   backups, planilhas com clientes (*.xlsx, *.csv com dados reais), fotos enviadas pelos
+   usuários, node_modules, .next, dist e o pacote do computador.
+2. Não apague nem mexa em nenhum arquivo meu. Não mexa em C:\Users\lossa\WorkDistri.
+3. Nunca mostre o conteúdo de segredos no chat; diga só o nome do arquivo.
+4. Não ligue o Railway a este repositório.
+
+PASSOS
+1. Confira o .gitignore e acrescente o que faltar da regra 1. Mostre-me o que acrescentou.
+2. Confira os arquivos que o Git vai enviar (git ls-files) e procure segredos: arquivos
+   .env, *.db, e textos que pareçam chave (ex.: "sk-", "AIza", "-----BEGIN", "token",
+   "password=", "SECRET"). Se achar algum arquivo assim já rastreado, tire do Git com
+   "git rm --cached" (sem apagar do disco) e me avise.
+3. Procure segredos também no HISTÓRICO do Git (commits antigos), por exemplo com
+   git log --all --full-history -- "*.env*" "*.db" e uma busca por "sk-", "AIza",
+   "BEGIN PRIVATE KEY". Se o histórico tiver algum segredo, NÃO envie o histórico:
+   envie só a versão atual, num commit novo e limpo (branch órfã), e me diga isso.
+4. Adicione o repositório como remoto com o nome "github" e envie para a branch main.
+   O repositório já tem um commit com README: junte com
+   git pull github main --allow-unrelated-histories (fique com os meus arquivos se houver
+   conflito no README) e depois git push github HEAD:main.
+   Se o Windows pedir login do GitHub, me avise para eu entrar.
+5. Confira no final: o push deu certo, e git ls-files não tem nada da regra 1.
+
+RELATÓRIO
+Em 5 linhas: deu certo ou não, quantos arquivos foram, o que ficou de fora (regra 1), se o
+histórico foi junto ou só a versão atual, e o código do último commit enviado.
